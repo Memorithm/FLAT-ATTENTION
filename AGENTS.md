@@ -67,8 +67,8 @@ The reviewed DeepSeek-V4.1-Flash report is an external hypothesis source, not FL
 ## Mandatory compact-preselection research bootstrap
 
 For compact-key screening before full-dimensional survivor scoring, read
-[`docs/research/COMPACT_PRESELECTION_BOOTSTRAP.md`](docs/research/COMPACT_PRESELECTION_BOOTSTRAP.md)
-and [`docs/research/COMPACT_PRESELECTION_ROADMAP.md`](docs/research/COMPACT_PRESELECTION_ROADMAP.md).
+[`docs/research/COMPACT_PRESELECTION_BOOTSTRAP.md`](https://github.com/Memorithm/flat-lab/blob/main/docs/research/COMPACT_PRESELECTION_BOOTSTRAP.md)
+and [`docs/research/COMPACT_PRESELECTION_ROADMAP.md`](https://github.com/Memorithm/flat-lab/blob/main/docs/research/COMPACT_PRESELECTION_ROADMAP.md).
 
 CPS-1 is a coordinate-subspace ablation baseline feeding existing structural
 online-softmax oracles, not a CSA2 reproduction or a learned projection. Keep
@@ -81,6 +81,6 @@ synthetic panel does not authorize a default-route change.
 
 ## Mandatory SML/PVP hardware projection bootstrap
 
-For Pascal/subset-zeta, massive ANF-bank, bitplane-transpose, Boolean-butterfly or SML hardware-projection work, read [`docs/research/PASCAL_VECTOR_PROJECTION_BOOTSTRAP.md`](docs/research/PASCAL_VECTOR_PROJECTION_BOOTSTRAP.md) and the current off-main ecosystem roadmap.
+For Pascal/subset-zeta, massive ANF-bank, bitplane-transpose, Boolean-butterfly or SML hardware-projection work, read [`docs/research/PASCAL_VECTOR_PROJECTION_BOOTSTRAP.md`](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PASCAL_VECTOR_PROJECTION_BOOTSTRAP.md) and the current off-main ecosystem roadmap.
 
 For this programme the target path is CPU/WGPU/open-GPU. The installed GPU driver is the only vendor-specific software layer admitted; CUDA, NVRTC, cuDNN, TensorRT/TensorRT-LLM, NVML, CUTLASS and vendor SDK bridges are not required dependencies. FLAT owns GPU kernel realization/qualification, not SML model semantics, and must not become a mandatory runtime dependency of the final SML model.

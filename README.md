@@ -12,34 +12,21 @@ while keeping the implementation under SciRust architectural control.
 
 ## Project status
 
-- **Version**: `0.1.0` (workspace root). No `1.0.0` release has been authorized yet.
+- **Version**: `0.2.0` (workspace root; 0.2.0 marks the research split, not a release). No `1.0.0` release has been authorized yet.
 - **MSRV**: Rust 1.89 (aligned with SciRust).
 - **Maturity**: Correctness-first. Qualified portable paths (oracle + M4 Q4 WGSL + optional M5 subgroup) exist; many later milestones (GQA/MQA, resident/paged KV, backward, autotune, SciRust integration) are implemented or in active qualification under strict evidence gates.
 - **Release policy**: A release is created only after the checklist and exact-head qualification gates in `docs/RELEASE_CHECKLIST.md`, `docs/RELEASE_POLICY.md` and related documents are satisfied. See also [`CHANGELOG.md`](CHANGELOG.md) and [`ROADMAP.md`](ROADMAP.md).
 - **Performance**: No speedup, throughput, latency or efficiency claim is accepted without a reproducible benchmark tied to an exact commit SHA and identified device.
 
-## Multi-Algebra Attention research
+## Research workspace
 
-The research-only `flat-algebraic-attention` crate coordinates Boolean admission,
-finite-field `F2` predicates, Zhegalkin polynomials and max-plus readiness constraints.
-MAA-8 derives matched dense / Boolean-only / multi-algebra evidence from canonical
-host oracles. MAA-9 binds those records to their qualification route, metadata
-generation and candidate identity, and rejects impossible coverage/timing summaries.
-
-See the [MAA contract](docs/research/MULTI_ALGEBRA_ATTENTION.md) and
-[MAA-9 integrity gates and next experiments](docs/research/MAA_EVIDENCE_INTEGRITY.md).
-This is host correctness qualification, not a replacement for softmax or a GPU
-performance result. The stable attention API and default routing are unchanged.
-
-MAA-10a adds a [preregistered numerical smoke](docs/research/MAA_NUMERICAL_SMOKE_PREREGISTRATION.md)
-that executes the existing FLAT oracle on four frozen synthetic cases and eight
-arms per case. It includes per-domain ablations, density-matched controls, a
-required dominant-key-drop negative control, and explicit empty-selection handling.
-It does not measure latency or establish model-quality improvements.
-
-```bash
-cargo run -p flat-algebraic-attention --locked --release --example matched_numerical_smoke
-```
+Research-only work (Multi-Algebra Attention, Boolean KV, DA-LUC oracles and
+WGPU candidate, PVP, structural and nonlocal semantics, semantic stack and
+qualification candidates) lives in the separate
+[`flat-lab`](https://github.com/Memorithm/flat-lab) workspace, built against an
+exact FLAT-ATTENTION revision. This repository keeps the qualified engine and
+the versioned DA-LUC view contract (`crates/flat-da-luc-contract`). See
+[`docs/RESEARCH_SPLIT.md`](docs/RESEARCH_SPLIT.md).
 
 ## Non-negotiable design rules
 

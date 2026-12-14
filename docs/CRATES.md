@@ -8,8 +8,9 @@ every package under `crates/`.
 Rules of thumb:
 
 1. Start with the root crate and `flat_attention::api::v1`.
-2. Treat `crates/*-candidate`, `*-qualification`, and `flat-semantic*` as
-   research or qualification surfaces unless a milestone document promotes them.
+2. Research and qualification candidate crates live in the `flat-lab`
+   workspace (see `RESEARCH_SPLIT.md`); nothing there is promoted unless a
+   milestone document here says so.
 3. EPG crates describe positional geometry identity, not a second attention API.
 4. Inventory presence is documentation, not default routing and not a
    performance claim.

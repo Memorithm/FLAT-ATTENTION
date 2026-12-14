@@ -10,7 +10,7 @@ candidate_version: 1.0.0 (not tagged or published)
 
 This file establishes a fail-closed preflight for the **industrialization
 programme**, not a successful release attestation. The actual public package
-remains `0.1.0` with `publish = false`. No tag, runtime default, or published
+remains `0.2.0` with `publish = false`. No tag, runtime default, or published
 crate is authorized by this dossier.
 
 A 1.0 release is allowed **only after** the complete existing

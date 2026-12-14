@@ -69,6 +69,8 @@ jobs:
         with:
           verbose: false
           feature-group: all-features
-          release-type: patch
+          # Release type is inferred from the Cargo.toml version bump against
+          # the baseline: an unchanged version only admits compatible changes,
+          # and a breaking change must carry the matching pre-1.0 minor bump.
           rust-toolchain: stable
           baseline-rev: ${{ steps.baseline.outputs.sha }}

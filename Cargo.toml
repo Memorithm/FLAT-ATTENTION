@@ -1,6 +1,6 @@
 [package]
 name = "flat-attention"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.89"
 publish = false
@@ -49,13 +49,6 @@ required-features = ["wgpu"]
 [[example]]
 name = "f16_bench"
 required-features = ["wgpu"]
-
-# Deterministic DA-LUC scalar oracles are intentionally host-only.
-[[example]]
-name = "fdal1_da_luc_oracle_sweep"
-
-[[example]]
-name = "fdal2_da_luc_decode_sweep"
 
 [[example]]
 name = "m11_decode_bench"
@@ -110,18 +103,6 @@ name = "m60_q1_direct_ab"
 required-features = ["wgpu"]
 
 [[example]]
-name = "pvp3b_fused2_bench"
-required-features = ["wgpu"]
-
-[[example]]
-name = "pvp3d_three_candidate_bench"
-required-features = ["wgpu"]
-
-[[example]]
-name = "pvp_stage_diagnostic"
-required-features = ["wgpu"]
-
-[[example]]
 name = "regression_gate"
 required-features = ["wgpu"]
 
@@ -133,6 +114,3 @@ required-features = ["wgpu"]
 name = "vector_bench"
 required-features = ["wgpu"]
 
-[[example]]
-name = "bpb3_gpu_inference"
-required-features = ["wgpu"]

@@ -8,17 +8,20 @@ revision.
 
 ## Sequence
 
-1. **This repository — support API and DA-LUC contract (done here).**
+1. **Support API and DA-LUC contract** (PR #433, merged).
    `flat_attention::support` exposes the internal helpers research code uses
    ([`SUPPORT_API.md`](SUPPORT_API.md)). The DA-LUC view contract moves to the
    dependency-free `crates/flat-da-luc-contract`; the historic path
    `flat_attention::api::research_da_luc` is an unchanged re-export, so NNIS
    DAL0–DAL2 bindings keep working.
-2. **`flat-lab` import.** Research modules, the research and candidate crates,
+2. **`flat-lab` import** ([flat-lab PR #3](https://github.com/Memorithm/flat-lab/pull/3)). Research modules, the research and candidate crates,
    their tests, examples, workflows and `docs/research/` are copied to
    `flat-lab`, which must be green on its own CI first.
-3. **Deprecation here.** `api::research_*`, `api::bkv*`, `api::boolean_*` and
-   the PVP modules are marked `#[deprecated]`, then removed in `0.2.0`.
+3. **Removal here (0.2.0).** `api::research_*` (except the
+   `api::research_da_luc` contract re-export), `api::bkv*`, `api::boolean_*`,
+   the PVP modules, the nonlocal research exports, their shaders, tests,
+   examples, workflows, research crates and `docs/research/` are removed from
+   this repository. Use `flat_research::<same module name>` from `flat-lab`.
 
 ## What stays
 
