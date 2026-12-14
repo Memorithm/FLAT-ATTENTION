@@ -439,7 +439,10 @@ impl KernelConfig {
         Ok(())
     }
 
-    pub(crate) fn canonical_record(&self) -> String {
+    /// Deterministic canonical text record of this configuration, used as
+    /// fingerprint input. Not covered by `api::v1` semver.
+    #[doc(hidden)]
+    pub fn canonical_record(&self) -> String {
         format!(
             "qr={};kt={};wg={};vw={};stg={};red={}",
             self.query_rows.canonical(),

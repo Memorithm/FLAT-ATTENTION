@@ -8,20 +8,20 @@
 use wgpu::util::DeviceExt;
 
 /// Narrow a host-side count to the WGSL u32 index space, or `None`.
-pub(crate) fn checked_u32(value: usize) -> Option<u32> {
+pub fn checked_u32(value: usize) -> Option<u32> {
     u32::try_from(value).ok()
 }
 
 /// Byte size of `elements` f32 scalars, or `None` on overflow in either the
 /// multiplication or the u64 conversion.
-pub(crate) fn f32_bytes(elements: usize) -> Option<u64> {
+pub fn f32_bytes(elements: usize) -> Option<u64> {
     let bytes = elements.checked_mul(core::mem::size_of::<f32>())?;
     u64::try_from(bytes).ok()
 }
 
 /// Encode f32 scalars as native-endian device bytes, or `None` when the byte
 /// capacity computation overflows.
-pub(crate) fn encode_f32(values: &[f32]) -> Option<Vec<u8>> {
+pub fn encode_f32(values: &[f32]) -> Option<Vec<u8>> {
     let capacity = values.len().checked_mul(core::mem::size_of::<f32>())?;
     let mut bytes = Vec::with_capacity(capacity);
     for &value in values {
@@ -31,7 +31,7 @@ pub(crate) fn encode_f32(values: &[f32]) -> Option<Vec<u8>> {
 }
 
 /// Why a device readback could not be decoded as f32 scalars.
-pub(crate) enum DecodeF32Failure {
+pub enum DecodeF32Failure {
     /// The expected element count cannot be sized in bytes.
     Overflow,
     /// The readback length does not match the expected element count.
@@ -42,7 +42,7 @@ pub(crate) enum DecodeF32Failure {
 }
 
 /// Decode native-endian device bytes into exactly `expected` f32 scalars.
-pub(crate) fn decode_f32(bytes: &[u8], expected: usize) -> Result<Vec<f32>, DecodeF32Failure> {
+pub fn decode_f32(bytes: &[u8], expected: usize) -> Result<Vec<f32>, DecodeF32Failure> {
     let Some(expected_bytes) = expected.checked_mul(core::mem::size_of::<f32>()) else {
         return Err(DecodeF32Failure::Overflow);
     };
@@ -59,7 +59,7 @@ pub(crate) fn decode_f32(bytes: &[u8], expected: usize) -> Result<Vec<f32>, Deco
 }
 
 /// Encode u32 words as native-endian device bytes (uniform blocks).
-pub(crate) fn encode_u32(values: &[u32]) -> Vec<u8> {
+pub fn encode_u32(values: &[u32]) -> Vec<u8> {
     let mut bytes = Vec::with_capacity(core::mem::size_of_val(values));
     for &value in values {
         bytes.extend_from_slice(&value.to_ne_bytes());
@@ -72,7 +72,7 @@ pub(crate) fn encode_u32(values: &[u32]) -> Vec<u8> {
 /// `DeviceExt::create_buffer_init` is the wgpu 30 convenience path for
 /// mapped-at-creation initialization and avoids exposing fallible mapping to
 /// every caller-owned pipeline implementation.
-pub(crate) fn create_uniform_buffer_init(
+pub fn create_uniform_buffer_init(
     device: &wgpu::Device,
     label: &'static str,
     contents: &[u8],
@@ -88,7 +88,7 @@ pub(crate) fn create_uniform_buffer_init(
 ///
 /// Returns the raw validation message on failure; callers wrap it in their own
 /// error variant. Every FLAT kernel keeps its shader entry point explicit.
-pub(crate) fn create_pipeline(
+pub fn create_pipeline(
     device: &wgpu::Device,
     source: &'static str,
     label: &'static str,

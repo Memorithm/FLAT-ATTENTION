@@ -1,0 +1,10 @@
+[package]
+name = "flat-da-luc-contract"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+description = "Versioned DA-LUC attention-facing compressed-KV view contract (schema v1), owned by FLAT-ATTENTION"
+license-file = "../../LICENSE.md"
+
+[dependencies]

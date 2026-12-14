@@ -23,6 +23,12 @@ pub use research_nonlocal_evidence::{
 
 mod fingerprint;
 
+/// Low-level helpers for out-of-tree research crates (`flat-lab`).
+///
+/// Not part of the `api::v1` compatibility contract: items here may change in
+/// any release. See `docs/SUPPORT_API.md`.
+pub mod support;
+
 /// Experimental FLAT Kernel IR: validated structural descriptions of
 /// qualified kernel architectures. Compiler infrastructure; changes no
 /// runtime routing and makes no performance claim.
@@ -551,7 +557,8 @@ impl fmt::Display for FlatAttentionError {
 
 impl std::error::Error for FlatAttentionError {}
 
-fn validate_input(
+/// Check a host tensor's length and that every element is finite.
+pub(crate) fn validate_input(
     name: &'static str,
     data: &[f32],
     expected: usize,
