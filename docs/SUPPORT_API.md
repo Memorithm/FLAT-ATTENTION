@@ -8,6 +8,7 @@ repository (the `flat-lab` workspace, see
 | Item | Feature | Purpose |
 |------|---------|---------|
 | `support::fnv1a64` | none | Project-policy FNV-1a-64 structural fingerprint |
+| `support::validate_input` | none | Host tensor length and finiteness check shared by reference entry points |
 | `support::wgpu::{checked_u32, f32_bytes, encode_f32, decode_f32, DecodeF32Failure, encode_u32}` | `wgpu` | Host/device scalar encoding with overflow checks |
 | `support::wgpu::{create_uniform_buffer_init, create_pipeline}` | `wgpu` | Uniform buffer creation and validated WGSL pipeline compilation |
 

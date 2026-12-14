@@ -557,7 +557,8 @@ impl fmt::Display for FlatAttentionError {
 
 impl std::error::Error for FlatAttentionError {}
 
-fn validate_input(
+/// Check a host tensor's length and that every element is finite.
+pub(crate) fn validate_input(
     name: &'static str,
     data: &[f32],
     expected: usize,

@@ -14,6 +14,16 @@
 /// identifier, never authentication.
 pub use crate::fingerprint::fnv1a64;
 
+/// Host tensor validation used by every reference entry point: exact length
+/// and finite elements, reported as [`crate::FlatAttentionError`].
+pub fn validate_input(
+    name: &'static str,
+    data: &[f32],
+    expected: usize,
+) -> Result<(), crate::FlatAttentionError> {
+    crate::validate_input(name, data, expected)
+}
+
 /// Shared WGPU host-side primitives (encode/decode, uniform buffers,
 /// validated pipeline creation).
 #[cfg(feature = "wgpu")]
