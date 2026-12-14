@@ -188,7 +188,11 @@ impl AsymmetricGroupedAttentionShape {
         Ok(FlatAttentionOutput { output, lse })
     }
 
-    pub(crate) fn validate(self) -> Result<(), FlatAttentionError> {
+    /// Validate the shape geometry without running attention.
+    ///
+    /// Returns the same error the reference entry points report for an
+    /// invalid shape.
+    pub fn validate(self) -> Result<(), FlatAttentionError> {
         if self.batch == 0
             || self.q_heads == 0
             || self.kv_heads == 0

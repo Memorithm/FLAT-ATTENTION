@@ -126,9 +126,9 @@ pub mod research_nonlocal;
 /// Research-only DA-LUC compressed-KV view contract.
 ///
 /// Kept outside `v1`; this is representation metadata and validation only, not
-/// a promoted reusable runtime path or performance claim.
-#[path = "research_da_luc.rs"]
-pub mod research_da_luc;
+/// a promoted reusable runtime path or performance claim. The schema itself
+/// lives in the dependency-free `flat-da-luc-contract` crate.
+pub use flat_da_luc_contract as research_da_luc;
 
 /// Research-only deterministic DA-LUC host representation oracle.
 ///

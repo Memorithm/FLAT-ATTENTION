@@ -17,6 +17,7 @@ performance claim.
 | `flat-epg-reference` | Deterministic CPU oracle fusing hybrid SO(2)/SO(4) rotations into grouped attention. |
 | `flat-epg-wgpu` | Correctness-first WGPU qualification path for EPG. |
 | `flat-elastic-kernel` | Host-side Elastic/FLAT planning surface used by SciRust opt-in features. |
+| `flat-da-luc-contract` | Dependency-free versioned DA-LUC compressed-KV view contract (schema v1); re-exported as `flat_attention::api::research_da_luc` and consumed by NNIS DAL adapters. |
 
 ## Qualification / candidate crates
 

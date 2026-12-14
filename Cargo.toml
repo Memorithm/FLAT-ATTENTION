@@ -25,6 +25,7 @@ pollster = { version = "1.0", optional = true }
 # wgpu-hal 30 accepts ordered-float 5.x, but 5.5 raised its MSRV to Rust 1.90.
 # Keep FLAT-ATTENTION's declared Rust 1.89 contract while the upstream range remains broad.
 ordered-float = "=5.4.0"
+flat-da-luc-contract = { path = "crates/flat-da-luc-contract" }
 
 [dev-dependencies]
 naga = { version = "30.0", features = ["wgsl-in"] }

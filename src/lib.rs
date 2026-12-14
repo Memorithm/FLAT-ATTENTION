@@ -23,6 +23,12 @@ pub use research_nonlocal_evidence::{
 
 mod fingerprint;
 
+/// Low-level helpers for out-of-tree research crates (`flat-lab`).
+///
+/// Not part of the `api::v1` compatibility contract: items here may change in
+/// any release. See `docs/SUPPORT_API.md`.
+pub mod support;
+
 /// Experimental FLAT Kernel IR: validated structural descriptions of
 /// qualified kernel architectures. Compiler infrastructure; changes no
 /// runtime routing and makes no performance claim.

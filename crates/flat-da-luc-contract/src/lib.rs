@@ -1,7 +1,18 @@
-//! Research-only DA-LUC attention-facing KV view contract.
+//! DA-LUC attention-facing KV view contract (schema v1).
+//!
+//! FLAT-ATTENTION owns this versioned contract. It lives in its own
+//! dependency-free crate so consumers (NNIS adapters, SLHAv2 adapters, the
+//! `flat-lab` research workspace) can bind to the schema without pulling the
+//! attention engine. `flat_attention::api::research_da_luc` re-exports it
+//! unchanged.
+//!
+//! The contract remains research-only: it is metadata and fail-closed
+//! validation, not a promoted runtime path or performance claim.
 //!
 //! FDAL0 defines metadata and fail-closed validation only. It does not encode,
 //! decode, score, allocate, route, or change FLAT's dense resident/paged paths.
+
+#![forbid(unsafe_code)]
 
 use core::fmt;
 

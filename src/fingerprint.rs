@@ -6,7 +6,7 @@
 //! they are never authentication and never replace structural validation.
 
 /// FNV-1a-64 over `bytes`.
-pub(crate) fn fnv1a64(bytes: &[u8]) -> u64 {
+pub fn fnv1a64(bytes: &[u8]) -> u64 {
     let mut hash = 0xcbf29ce484222325_u64;
     for &byte in bytes {
         hash ^= u64::from(byte);

@@ -380,12 +380,17 @@ dependencies = [
 name = "flat-attention"
 version = "0.1.0"
 dependencies = [
+ "flat-da-luc-contract",
  "naga",
  "ordered-float",
  "pollster",
  "toml",
  "wgpu",
 ]
+
+[[package]]
+name = "flat-da-luc-contract"
+version = "0.1.0"
 
 [[package]]
 name = "flat-da-luc-tier-qualification"
