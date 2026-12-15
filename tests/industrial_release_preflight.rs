@@ -35,7 +35,7 @@ fn incomplete_release_checklist_cannot_claim_general_availability() {
     assert!(
         cargo
             .lines()
-            .any(|line| line.trim() == "version = \"0.1.0\""),
+            .any(|line| line.trim() == "version = \"0.2.0\""),
         "unexpected version change requires release-policy review"
     );
     assert!(

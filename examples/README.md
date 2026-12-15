@@ -11,8 +11,6 @@ performance claim.
 | `hello_attention` | Scalar oracle smoke: tiny causal MHA, prints O/LSE. |
 | `io_model` | Analytical K/V staging-load comparison of single-row vs Q4 tiling. |
 | `m27_dispatch_allocation_accounting` | Dispatch / allocation counters. Host arithmetic only. |
-| `fdal1_da_luc_oracle_sweep` | Deterministic scalar research DA-LUC oracle sweep. Not api v1. |
-| `fdal2_da_luc_decode_sweep` | Deterministic scalar research DA-LUC decode sweep. Not api v1. |
 
 ```bash
 cargo run --example hello_attention
@@ -46,10 +44,6 @@ them.
 | `m48_decode_kv_reuse_sweep` | Decode that reuses projected/rotated K. |
 | `m53_asymmetric_vec4_bench` | M53 rectangular vec4 candidate bench. |
 | `m60_q1_direct_ab` | M60 Q1 direct vec4 A/B candidate. |
-| `pvp3b_fused2_bench` | PVP3b same-device PVP2 vec4 vs PVP3a fused2 benchmark over the preregistered K/G grid. |
-| `pvp3d_three_candidate_bench` | Separate PVP3d vec4/fused2/tile8 comparison: balanced six-order sampling, CPU oracle before/after timing, raw samples, software smoke, and separate opt-in native readback-transition control. |
-| `pvp_stage_diagnostic` | Separate correctness-only upload/reset/transform diagnosis with paired readbacks and an explicit native map-transition control. |
-| `bpb3_gpu_inference` | Model-independent BPB-3 vs packed INT3/INT4/INT8 resident dot-product kernels. INT4 SWAR popcount uses the same [-3,3] quantized values (packing/compute only, not higher-range INT4 quality). Full 4096-block scalar oracle before and after submit/fence timing; Vulkan software checks are not physical-GPU evidence. |
 
 ```bash
 cargo run --release --features wgpu --example subgroup_bench
@@ -58,3 +52,5 @@ cargo run --release --features wgpu --example subgroup_bench
 A timing example is evidence for the adapter it ran on. It is not a
 universal speedup claim. See `docs/M27_BENCHMARK_HARNESS.md` and
 `docs/M40_BENCHMARK_MANIFESTS.md`.
+
+Research examples (DA-LUC sweeps, PVP benchmarks, BPB-3) moved to the `flat-lab` workspace, `crates/flat-research/examples/`.

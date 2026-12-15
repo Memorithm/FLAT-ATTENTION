@@ -53,14 +53,8 @@ from this README, or if this README names a file that is gone.
 
 | File | Role |
 |------|------|
-| `flat_decode_boolean_selected_paged.wgsl` | BKV-K6 research-only Boolean-selected paged decode preserving original logical positions. Not `api::v1`. No default routing. |
 | `flat_decode_paged_u16_shadow.wgsl` | Packed-u16 paged-decode shader shadow. Naga-qualified only; not wired to production routing. |
-| `flat_da_luc_decode.wgsl` | DA-LUC research decode candidate. Not `api::v1`. No default routing. |
-| `flat_pvp_scalar.wgsl` | PVP-F1 scalar-u32 subset-zeta butterfly reference. Research-only; one stage per dispatch, no default routing. |
-| `flat_pvp_vec4.wgsl` | PVP-F2 vec4<u32> 128-gate physical projection candidate. Research-only; one stage per dispatch, no default routing. |
-| `flat_pvp_vec4_fused2.wgsl` | PVP3a two-stage register-fused vec4-u32 correctness candidate. Research-only; no default routing or performance claim. |
-| `flat_pvp_vec4_tile8.wgsl` | PVP3c tile8 workgroup-fused vec4-u32 correctness candidate. Research-only; three local stages, no subgroup/double-buffer/performance claim. |
-| `flat_pvp_gate_major_packed.wgsl` | Packed-address ANF candidate: 128 addresses per vec4, up to seven stages in local values and a cross-vector suffix. Research-only; physical register allocation and speed remain unmeasured. |
-| `flat_pvp_gate_major_one_stage.wgsl` | Same packed-address representation, one low stage per dispatch; prepared comparison control, no speed or routing claim. |
 
 See [`docs/SHADERS.md`](../docs/SHADERS.md) and [`docs/m9-numerical-policy.md`](../docs/m9-numerical-policy.md).
+
+Research shaders (DA-LUC decode, BKV-K6 Boolean-selected paged decode, PVP) moved to the `flat-lab` workspace, `crates/flat-research/shaders/`.

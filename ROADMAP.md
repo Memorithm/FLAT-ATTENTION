@@ -486,7 +486,7 @@ Numerical:      N0 -----N1------N2------N3
 
 ## M13B.5 — Boolean KV page router
 
-Co-owned scientifically with KVLab and aligned with M14–M16. The research API and its evidence boundary are documented in [`docs/M13B5_BOOLEAN_KV_PAGE_ROUTER.md`](docs/M13B5_BOOLEAN_KV_PAGE_ROUTER.md).
+Co-owned scientifically with KVLab and aligned with M14–M16. The research API and its evidence boundary are documented in [`docs/M13B5_BOOLEAN_KV_PAGE_ROUTER.md`](https://github.com/Memorithm/flat-lab/blob/main/docs/M13B5_BOOLEAN_KV_PAGE_ROUTER.md).
 
 ### Deliverables
 
@@ -1138,7 +1138,7 @@ MAA-14 is a research-only continuation after the MAA-13d/13e tiered-recall path.
 It does not modify the frozen MAA-13e qualification protocol.
 
 The durable contract is maintained in
-[`docs/research/MAA_ADAPTIVE_REPAIR_BOOTSTRAP.md`](docs/research/MAA_ADAPTIVE_REPAIR_BOOTSTRAP.md).
+[`docs/research/MAA_ADAPTIVE_REPAIR_BOOTSTRAP.md`](https://github.com/Memorithm/flat-lab/blob/main/docs/research/MAA_ADAPTIVE_REPAIR_BOOTSTRAP.md).
 
 Ordered progression:
 
@@ -1161,7 +1161,7 @@ reductions are not performance evidence.
 ## MAA-14d physical qualification
 
 The unchanged `coverage_below_7_8` repair trigger passed its fresh MAA-14c confirmatory holdout. Physical work is now governed by
-[`docs/research/MAA_14D_PHYSICAL_PREREGISTRATION.md`](docs/research/MAA_14D_PHYSICAL_PREREGISTRATION.md).
+[`docs/research/MAA_14D_PHYSICAL_PREREGISTRATION.md`](https://github.com/Memorithm/flat-lab/blob/main/docs/research/MAA_14D_PHYSICAL_PREREGISTRATION.md).
 
 Required progression:
 
@@ -1214,7 +1214,7 @@ CED and SWA Bounded Replay remain model/runtime-level research inputs, not impli
 
 ### MAA-15 execution start
 
-- **MAA-15a cross-layer reuse preregistration**: frozen in [`docs/research/MAA_15A_CROSS_LAYER_REUSE_PREREGISTRATION.md`](docs/research/MAA_15A_CROSS_LAYER_REUSE_PREREGISTRATION.md). This host-only first gate separates Full/Reindex/Reuse semantics, explicit source identity, K/V reuse and candidate reuse, with dense/all-accept/matched-random controls before hierarchical-pool or WGPU work.
+- **MAA-15a cross-layer reuse preregistration**: frozen in [`docs/research/MAA_15A_CROSS_LAYER_REUSE_PREREGISTRATION.md`](https://github.com/Memorithm/flat-lab/blob/main/docs/research/MAA_15A_CROSS_LAYER_REUSE_PREREGISTRATION.md). This host-only first gate separates Full/Reindex/Reuse semantics, explicit source identity, K/V reuse and candidate reuse, with dense/all-accept/matched-random controls before hierarchical-pool or WGPU work.
 
 
 # PHASE E-C — Pascal Vector Projection — SML HARDWARE RESEARCH
@@ -1247,7 +1247,7 @@ The execution target is a regular address-major bitplane matrix, not explicit la
 - [x] add mandatory WGPU qualification of all four existing realizations on the
   24-case ANF corpus, including coefficient recovery and complete padding checks.
 
-See [`docs/research/PVP_ANF_BANK_QUALIFICATION_PROTOCOL.md`](docs/research/PVP_ANF_BANK_QUALIFICATION_PROTOCOL.md).
+See [`docs/research/PVP_ANF_BANK_QUALIFICATION_PROTOCOL.md`](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP_ANF_BANK_QUALIFICATION_PROTOCOL.md).
 This functional qualification does not replace the later model-aligned study.
 
 - [x] correctness-qualified fused2 register prefix and tile8 workgroup prefix (PRs #336 and #339);
@@ -1255,28 +1255,28 @@ This functional qualification does not replace the later model-aligned study.
 - [ ] compare one-stage, multi-stage and global-pass controls.
 
 The separate three-candidate measurement protocol is frozen in
-[`docs/research/PVP3D_THREE_CANDIDATE_PREREGISTRATION.md`](docs/research/PVP3D_THREE_CANDIDATE_PREREGISTRATION.md).
+[`docs/research/PVP3D_THREE_CANDIDATE_PREREGISTRATION.md`](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP3D_THREE_CANDIDATE_PREREGISTRATION.md).
 PVP3d does not change the frozen PVP3b experiment. Software smoke is correctness
 evidence; physical measurements require exclusive RemoteOps admission and do
 not authorize a default route or SML model claim.
 
-The [first physical Thor operator capture](docs/research/PVP3D_PHYSICAL_THOR_OPERATOR_CAPTURE_2026_10_06.md)
+The [first physical Thor operator capture](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP3D_PHYSICAL_THOR_OPERATOR_CAPTURE_2026_10_06.md)
 retains 15 measured three-candidate panels, six limit-rejected panels and
 physical ANF correctness checks. External admission review and repeatability
 remain open; this capture does not promote a runtime selection policy.
 
-[Repeated Thor execution and native Dell diagnosis](docs/research/PVP3D_THOR_REPETITIONS_AND_DELL_2026_10_07.md)
+[Repeated Thor execution and native Dell diagnosis](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP3D_THOR_REPETITIONS_AND_DELL_2026_10_07.md)
 are now retained. The requested ten-process Thor battery passed 9/10 full-state
 oracles; one process returned 16320 wrong words. All gains remain unconfirmed.
 The three native Dell RTX 4060 tests passed, with shared-device observations
 and no performance admission. Earlier failed campaigns remain archived.
 
-The [7 October re-audit](docs/research/PVP_REAUDIT_2026_10_07.md) separates
+The [7 October re-audit](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP_REAUDIT_2026_10_07.md) separates
 incremental fusion gains from total representation gains and documents repeated
 host preparation plus the pre/post correctness boundary. A
-[paired-readback diagnostic](docs/research/PVP_READBACK_ISOLATION_PROTOCOL.md)
+[paired-readback diagnostic](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP_READBACK_ISOLATION_PROTOCOL.md)
 tests automatic versus explicit native map transitions; a separate
-[full-grid control](docs/research/PVP_READBACK_FULL_GRID_PROTOCOL.md) is frozen
+[full-grid control](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP_READBACK_FULL_GRID_PROTOCOL.md) is frozen
 without upgrading diagnostic timings to qualified gains.
 
 The paired diagnostic fails in three automatic processes and passes in three
@@ -1286,18 +1286,18 @@ unknown and accepted performance rows remain zero. The packed candidate passes
 39 direct-ANF cases and inverse recovery on software Vulkan and native Thor,
 with K up to 2048 at that re-audit; no speed claim followed.
 
-A separate [packed-address candidate](docs/research/PVP_PACKED_ADDRESS_CANDIDATE.md)
+A separate [packed-address candidate](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP_PACKED_ADDRESS_CANDIDATE.md)
 places 128 addresses of one gate in each vec4 and fuses up to seven low-address
 stages in local values. Its immutable prepared plan, independent ANF truth and
 inverse checks are correctness research; comparisons must include conversion
 cost and prepare both control and candidate. No default route changes.
 
-The separate [large-domain packed stress](docs/research/PVP_PACKED_LARGE_STRESS_2026_10_07.md)
+The separate [large-domain packed stress](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP_PACKED_LARGE_STRESS_2026_10_07.md)
 now retains ten of ten exact native Thor processes through K=262144,
 including three 4 MiB shapes, changed coefficient rounds, and paired source,
 forward and inverse readbacks. All 4050 complete comparisons match; partial
 occupancy observations stay unknown and accepted performance rows remain zero.
-The [prepared comparison design](docs/research/PVP_PREPARED_COMPARISON_DESIGN.md)
+The [prepared comparison design](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP_PREPARED_COMPARISON_DESIGN.md)
 is the next measurement slice, not an executed benchmark or a speed promotion.
 
 ## PVP-F4 — subgroup/double-buffer candidates
@@ -1387,16 +1387,16 @@ locality only. No layout is promoted without measured evidence.
 - New research-only immutable prepared plans: vec4, fused2, tile8, packed-one-stage and existing packed-seven-stage.
 - Historical APIs/kernels/benchmark executable remain unchanged. Host recipe checks and paired source/forward/inverse device qualification include explicit mapping, padding and out-of-binding sentinels.
 - Protocol: `docs/research/PVP_PREPARED_QUALIFICATION_PROTOCOL.md`; three fresh Thor processes completed 19440 paired phase comparisons exactly. Full report: `docs/research/PVP_PREPARED_QUALIFICATION_2026_10_07.md`; all three runs retain unknown occupancy and admit no performance rows. Final exact-head CI remains the merge gate.
-- The [prepared resident-wall campaign](docs/research/PVP_PREPARED_TIMING_THOR_20261007.md) is merged in PR #347: three exact fresh Thor processes, 10,800 measured samples and 60,750 complete comparisons. Forward packed7/vec4 paired median ratios range from 1.329 to 1.680 across the six frozen geometries; unknown occupancy leaves accepted performance confirmations at zero. Upload/conversion/preparation are separate, GPU timestamps and end-to-end latency unmeasured.
-- The [observation follow-up](docs/research/PVP_TIMING_OBSERVATION_AUDIT_20261007.md) attributes all 106 unreadable entries to disappeared PIDs outside recorded controller descendants. Their device use remains unknown. No runtime-selection, register-allocation, bandwidth or model-quality promotion follows.
+- The [prepared resident-wall campaign](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP_PREPARED_TIMING_THOR_20261007.md) is merged in PR #347: three exact fresh Thor processes, 10,800 measured samples and 60,750 complete comparisons. Forward packed7/vec4 paired median ratios range from 1.329 to 1.680 across the six frozen geometries; unknown occupancy leaves accepted performance confirmations at zero. Upload/conversion/preparation are separate, GPU timestamps and end-to-end latency unmeasured.
+- The [observation follow-up](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP_TIMING_OBSERVATION_AUDIT_20261007.md) attributes all 106 unreadable entries to disappeared PIDs outside recorded controller descendants. Their device use remains unknown. No runtime-selection, register-allocation, bandwidth or model-quality promotion follows.
 
 ## PVP canonical end-to-end diagnostic — 2026-10-07
 
-The [canonical end-to-end Thor report](docs/research/PVP_CANONICAL_E2E_THOR_20261007.md) retains ten exact fresh processes, 14,400 measured intervals and 72,000 complete comparisons. All 360 process/panel median packed7/vec4 ratios exceed 1.05 descriptively (range 1.486527–12.467563); this endpoint includes scalar layout conversion, which dominates the current vec4 carrier. Unknown/foreign occupancy observations and a retained interruption leave accepted performance confirmations at zero. The legacy PVP3b CI now defers immediately when its cooperative reservation is held. No default route or SML model gain is promoted.
+The [canonical end-to-end Thor report](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP_CANONICAL_E2E_THOR_20261007.md) retains ten exact fresh processes, 14,400 measured intervals and 72,000 complete comparisons. All 360 process/panel median packed7/vec4 ratios exceed 1.05 descriptively (range 1.486527–12.467563); this endpoint includes scalar layout conversion, which dominates the current vec4 carrier. Unknown/foreign occupancy observations and a retained interruption leave accepted performance confirmations at zero. The legacy PVP3b CI now defers immediately when its cooperative reservation is held. No default route or SML model gain is promoted.
 
 ## Native Dell PVP correctness — 2026-10-07
 
-The [Dell prepared-plan report](docs/research/PVP_DELL_NATIVE_CORRECTNESS_20261007.md)
+The [Dell prepared-plan report](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP_DELL_NATIVE_CORRECTNESS_20261007.md)
 retains three exact release-profile RTX 4060/Vulkan processes, five prepared
 arms through K=262144, 2160 cases and 19440 complete paired phase comparisons.
 Pinned FLAT/Rust source, unprivileged execution, raw logs, hashes and an independent
@@ -1405,7 +1405,7 @@ samples and zero accepted performance rows; Dell and Thor remain separate.
 
 ## Native Dell canonical end-to-end timing — 2026-10-07
 
-The [native Dell report](docs/research/PVP_CANONICAL_E2E_DELL_20261007.md) retains ten exact fresh release-profile RTX 4060/Vulkan processes,
+The [native Dell report](https://github.com/Memorithm/flat-lab/blob/main/docs/research/PVP_CANONICAL_E2E_DELL_20261007.md) retains ten exact fresh release-profile RTX 4060/Vulkan processes,
 14,400 measured intervals and 72,000 complete comparisons with zero wrong words.
 The 360 paired process-median ratios range from 1.402556 to 15.764191;
 36/36 endpoints have all ten medians above 1.05; 14 individual slower pairs are retained.

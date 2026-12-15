@@ -3,124 +3,6 @@
 version = 4
 
 [[package]]
-name = "ada-a10-evidence-schema"
-version = "0.1.0"
-source = "git+https://github.com/Memorithm/ADA?rev=f5075ac505df68f14199103eef189a061c4f3d3e#f5075ac505df68f14199103eef189a061c4f3d3e"
-dependencies = [
- "ada-core",
- "ada-workload",
-]
-
-[[package]]
-name = "ada-cegis"
-version = "0.1.0"
-source = "git+https://github.com/Memorithm/ADA?rev=f5075ac505df68f14199103eef189a061c4f3d3e#f5075ac505df68f14199103eef189a061c4f3d3e"
-dependencies = [
- "ada-search",
-]
-
-[[package]]
-name = "ada-core"
-version = "0.1.0"
-source = "git+https://github.com/Memorithm/ADA?rev=f5075ac505df68f14199103eef189a061c4f3d3e#f5075ac505df68f14199103eef189a061c4f3d3e"
-
-[[package]]
-name = "ada-cost-model"
-version = "0.1.0"
-source = "git+https://github.com/Memorithm/ADA?rev=f5075ac505df68f14199103eef189a061c4f3d3e#f5075ac505df68f14199103eef189a061c4f3d3e"
-dependencies = [
- "ada-implementation",
- "ada-objective",
- "ada-workload",
-]
-
-[[package]]
-name = "ada-graduation"
-version = "0.1.0"
-source = "git+https://github.com/Memorithm/ADA?rev=f5075ac505df68f14199103eef189a061c4f3d3e#f5075ac505df68f14199103eef189a061c4f3d3e"
-dependencies = [
- "ada-a10-evidence-schema",
- "ada-cegis",
- "ada-core",
- "ada-cost-model",
- "ada-implementation",
- "ada-objective",
- "ada-qualification",
- "ada-semantic",
- "ada-workload",
-]
-
-[[package]]
-name = "ada-implementation"
-version = "0.1.0"
-source = "git+https://github.com/Memorithm/ADA?rev=f5075ac505df68f14199103eef189a061c4f3d3e#f5075ac505df68f14199103eef189a061c4f3d3e"
-dependencies = [
- "ada-core",
-]
-
-[[package]]
-name = "ada-ir"
-version = "0.1.0"
-source = "git+https://github.com/Memorithm/ADA?rev=f5075ac505df68f14199103eef189a061c4f3d3e#f5075ac505df68f14199103eef189a061c4f3d3e"
-
-[[package]]
-name = "ada-objective"
-version = "0.1.0"
-source = "git+https://github.com/Memorithm/ADA?rev=f5075ac505df68f14199103eef189a061c4f3d3e#f5075ac505df68f14199103eef189a061c4f3d3e"
-
-[[package]]
-name = "ada-qualification"
-version = "0.1.0"
-source = "git+https://github.com/Memorithm/ADA?rev=f5075ac505df68f14199103eef189a061c4f3d3e#f5075ac505df68f14199103eef189a061c4f3d3e"
-dependencies = [
- "ada-a10-evidence-schema",
- "ada-cegis",
- "ada-core",
- "ada-search",
- "ada-semantic",
- "ada-workload",
-]
-
-[[package]]
-name = "ada-replay"
-version = "0.1.0"
-source = "git+https://github.com/Memorithm/ADA?rev=f5075ac505df68f14199103eef189a061c4f3d3e#f5075ac505df68f14199103eef189a061c4f3d3e"
-dependencies = [
- "ada-cegis",
- "ada-graduation",
- "ada-qualification",
- "ada-semantic",
- "ada-workload",
-]
-
-[[package]]
-name = "ada-search"
-version = "0.1.0"
-source = "git+https://github.com/Memorithm/ADA?rev=f5075ac505df68f14199103eef189a061c4f3d3e#f5075ac505df68f14199103eef189a061c4f3d3e"
-dependencies = [
- "ada-core",
- "ada-ir",
- "ada-semantic",
-]
-
-[[package]]
-name = "ada-semantic"
-version = "0.1.0"
-source = "git+https://github.com/Memorithm/ADA?rev=f5075ac505df68f14199103eef189a061c4f3d3e#f5075ac505df68f14199103eef189a061c4f3d3e"
-dependencies = [
- "ada-core",
- "ada-workload",
-]
-
-[[package]]
-name = "ada-workload"
-version = "0.1.0"
-source = "git+https://github.com/Memorithm/ADA?rev=f5075ac505df68f14199103eef189a061c4f3d3e#f5075ac505df68f14199103eef189a061c4f3d3e"
-dependencies = [
- "ada-core",
-]
-
-[[package]]
 name = "allocator-api2"
 version = "0.2.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -178,19 +60,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b588b76d00fde79687d7646a9b5bdf3cc0f655e0bbd080335a95d7e96f3587da"
 
 [[package]]
-name = "blake3"
-version = "1.8.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68fe79e887dd9b3d00ffb29973ff39df3d99b81e6fefbde49636989bd56264d6"
-dependencies = [
- "arrayvec",
- "cc",
- "cfg-if",
- "constant_time_eq",
- "cpufeatures",
-]
-
-[[package]]
 name = "block2"
 version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -226,16 +95,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cc"
-version = "1.11.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33ef9e3e8154a45c7a95cff4c1299702106ad94062d7bb85fdc5d3a5afd91d45"
-dependencies = [
- "find-msvc-tools",
- "shlex",
-]
-
-[[package]]
 name = "cfg-if"
 version = "1.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -256,24 +115,6 @@ dependencies = [
  "serde",
  "termcolor",
  "unicode-width",
-]
-
-[[package]]
-name = "constant_time_eq"
-version = "0.6.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "144e7f1de087984240b7816d47f698b414979faa6f40839c5b86d6bd47db57b7"
-dependencies = [
- "rustversion",
-]
-
-[[package]]
-name = "cpufeatures"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
-dependencies = [
- "libc",
 ]
 
 [[package]]
@@ -332,53 +173,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
 
 [[package]]
-name = "find-msvc-tools"
-version = "0.1.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
-
-[[package]]
-name = "flat-ada-a1-candidate"
-version = "0.1.0"
-dependencies = [
- "ash",
- "flat-attention",
- "naga",
- "pollster",
- "wgpu",
-]
-
-[[package]]
-name = "flat-ada-graduation"
-version = "0.1.0"
-dependencies = [
- "ada-a10-evidence-schema",
- "ada-cegis",
- "ada-core",
- "ada-cost-model",
- "ada-graduation",
- "ada-implementation",
- "ada-objective",
- "ada-qualification",
- "ada-replay",
- "ada-search",
- "ada-semantic",
- "ada-workload",
- "flat-attention",
- "flat-semantic",
-]
-
-[[package]]
-name = "flat-algebraic-attention"
-version = "0.1.0"
-dependencies = [
- "blake3",
- "flat-attention",
-]
-
-[[package]]
 name = "flat-attention"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "flat-da-luc-contract",
  "naga",
@@ -393,13 +189,6 @@ name = "flat-da-luc-contract"
 version = "0.1.0"
 
 [[package]]
-name = "flat-da-luc-tier-qualification"
-version = "0.1.0"
-dependencies = [
- "flat-attention",
-]
-
-[[package]]
 name = "flat-elastic-kernel"
 version = "0.1.0"
 dependencies = [
@@ -407,19 +196,6 @@ dependencies = [
  "flat-attention",
  "memorithm-elastic-core",
  "memorithm-elastic-eir",
-]
-
-[[package]]
-name = "flat-epg-q4-candidate"
-version = "0.1.0"
-dependencies = [
- "epg-core",
- "flat-attention",
- "flat-epg-reference",
- "flat-epg-wgpu",
- "naga",
- "pollster",
- "wgpu",
 ]
 
 [[package]]
@@ -440,74 +216,6 @@ dependencies = [
  "naga",
  "pollster",
  "wgpu",
-]
-
-[[package]]
-name = "flat-semantic"
-version = "0.1.0"
-dependencies = [
- "flat-attention",
-]
-
-[[package]]
-name = "flat-semantic-control"
-version = "0.1.0"
-dependencies = [
- "flat-semantic",
- "flat-semantic-registry",
-]
-
-[[package]]
-name = "flat-semantic-execution"
-version = "0.1.0"
-dependencies = [
- "flat-attention",
- "flat-semantic",
- "flat-semantic-control",
-]
-
-[[package]]
-name = "flat-semantic-mechanism"
-version = "0.1.0"
-dependencies = [
- "flat-attention",
- "flat-semantic",
-]
-
-[[package]]
-name = "flat-semantic-observability"
-version = "0.1.0"
-dependencies = [
- "flat-attention",
- "flat-semantic",
- "flat-semantic-mechanism",
-]
-
-[[package]]
-name = "flat-semantic-plan"
-version = "0.1.0"
-dependencies = [
- "flat-attention",
- "flat-semantic",
- "flat-semantic-control",
- "flat-semantic-execution",
- "flat-semantic-registry",
- "flat-semantic-selection",
-]
-
-[[package]]
-name = "flat-semantic-registry"
-version = "0.1.0"
-dependencies = [
- "flat-semantic",
-]
-
-[[package]]
-name = "flat-semantic-selection"
-version = "0.1.0"
-dependencies = [
- "flat-semantic",
- "flat-semantic-registry",
 ]
 
 [[package]]
@@ -1104,12 +812,6 @@ checksum = "9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782"
 dependencies = [
  "serde_core",
 ]
-
-[[package]]
-name = "shlex"
-version = "2.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 
 [[package]]
 name = "slab"

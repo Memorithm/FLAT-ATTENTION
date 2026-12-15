@@ -4,6 +4,22 @@ All notable FLAT-ATTENTION changes are recorded here. The project does not treat
 
 ## Unreleased — 1.0 candidate
 
+### Research split (breaking, crate version 0.2.0)
+
+- Research modules left this crate for the `flat-lab` workspace
+  (https://github.com/Memorithm/flat-lab): `api::boolean_*`, `api::bkv*`,
+  `api::wgpu_boolean_router`, every `api::research_*` module except the
+  `api::research_da_luc` contract re-export, the root `pvp*` modules, and the
+  root nonlocal research exports (`NonlocalEvidence*`, `ResearchEvidence*`,
+  `NONLOCAL_EVIDENCE_SCHEMA_VERSION`, `WgpuNonlocalHistoryReferenceCandidate`,
+  `NonlocalWgpu*`). They keep their names under `flat_research::`.
+- Their WGSL shaders, integration tests, examples, workflows, the 13 research
+  and qualification-candidate crates and `docs/research/` moved with them.
+- `api::v1`, oracles, qualified kernels, resident/paged KV, kernel IR and
+  autotuning are unchanged. No routing default or performance claim changes.
+- The semver workflow now infers the release type from the version bump
+  instead of always checking for a patch release.
+
 ### Numerical robustness
 
 - Scalar oracles (`forward_reference`, grouped, asymmetric/variable-length, RoPE,

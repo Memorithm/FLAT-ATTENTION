@@ -14,13 +14,6 @@ pub mod api;
 /// Machine-readable reproducible benchmark provenance.
 pub mod benchmark_manifest;
 
-/// Machine-readable evidence retention for the research-only nonlocal semantic.
-mod research_nonlocal_evidence;
-pub use research_nonlocal_evidence::{
-    NonlocalEvidenceError, NonlocalEvidenceManifest, ResearchEvidenceDisposition,
-    ResearchEvidenceScope, NONLOCAL_EVIDENCE_SCHEMA_VERSION,
-};
-
 mod fingerprint;
 
 /// Low-level helpers for out-of-tree research crates (`flat-lab`).
@@ -108,20 +101,6 @@ pub use numerical::{
 
 pub mod chunked_projection_prefill;
 pub mod paged_kv;
-
-/// Research-only Pascal Vector Projection (PVP) layout, scalar oracle and
-/// portable WGPU reference pipeline.
-pub mod pvp;
-/// Research-only two-stage register-fusion PVP correctness candidate.
-pub mod pvp_fused2;
-/// Research-only gate-major address-packed PVP register-fusion candidate.
-pub mod pvp_packed;
-/// Research-only equally prepared controls for PVP comparison.
-pub mod pvp_prepared;
-/// Research-only tile8 workgroup-fusion PVP correctness candidate.
-pub mod pvp_tile8;
-/// Research-only 128-bit vec4-u32 PVP physical projection candidate.
-pub mod pvp_vec4;
 
 /// Maximum head dimension supported by the portable WGSL kernels.
 pub const WGSL_MAX_HEAD_DIM: usize = 128;
@@ -225,15 +204,6 @@ mod wgpu_forward_grouped;
 #[cfg(feature = "wgpu")]
 pub use wgpu_forward_grouped::{
     GroupedForwardError, GroupedForwardLayout, GroupedForwardPass, WgpuGroupedForwardPipeline,
-};
-
-/// Research-only WGPU execution candidate for the exact reference subset of
-/// `nonlocal-history-softmax@1`. This is opt-in and does not alter routing.
-#[cfg(feature = "wgpu")]
-mod research_nonlocal_wgpu;
-#[cfg(feature = "wgpu")]
-pub use research_nonlocal_wgpu::{
-    NonlocalWgpuCandidateError, NonlocalWgpuReferencePlan, WgpuNonlocalHistoryReferenceCandidate,
 };
 
 #[cfg(feature = "wgpu")]
