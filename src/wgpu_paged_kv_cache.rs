@@ -84,6 +84,7 @@ pub enum WgpuPagedKvCacheError {
     BranchEpochOverflow,
     ForeignCheckpoint,
     UnsubmittedRecordedWrites,
+    SubmissionFailed,
     /// A physical fork cannot read beyond the source's live prefix.
     ForkPrefixOutOfBounds {
         requested_len: usize,
@@ -138,6 +139,7 @@ impl fmt::Display for WgpuPagedKvCacheError {
                 f,
                 "paged resident KV operation is blocked because externally recorded GPU writes may still be submit-able"
             ),
+            Self::SubmissionFailed => write!(f, "paged resident KV GPU submission was rejected"),
             Self::ForkPrefixOutOfBounds {
                 requested_len,
                 current_len,
@@ -500,7 +502,8 @@ impl WgpuPagedKvCache {
     /// capacity, invalid geometry, arithmetic overflow and declared device limits.
     /// A returned error leaves the source unchanged and submits no fork commands.
     /// WGPU device/validation/allocation errors retain WGPU's own error semantics,
-    /// as in [`Self::new`]; this is not a device-loss recovery mechanism.
+    /// as in [`Self::new`]; this is not a device-loss recovery mechanism. The
+    /// optional index is absent on WebGPU, which does not expose a queue token.
     ///
     /// # Example
     ///
@@ -523,7 +526,7 @@ impl WgpuPagedKvCache {
         queue: &wgpu::Queue,
         prefix_len: usize,
         destination_config: PagedKvConfig,
-    ) -> Result<(Self, wgpu::SubmissionIndex), WgpuPagedKvCacheError> {
+    ) -> Result<(Self, Option<wgpu::SubmissionIndex>), WgpuPagedKvCacheError> {
         if self.unsubmitted_recorded_writes {
             return Err(WgpuPagedKvCacheError::UnsubmittedRecordedWrites);
         }
@@ -601,7 +604,7 @@ impl WgpuPagedKvCache {
             logical += rows;
         }
         let submission = queue.submit(Some(encoder.finish()));
-        Ok((child, submission))
+        Ok((child, managed_submission(submission)?))
     }
 
     /// Record and submit one append using an encoder owned by this method.
@@ -610,7 +613,9 @@ impl WgpuPagedKvCache {
     /// The method owns the encoder from creation through [`wgpu::Queue::submit`],
     /// so no abandoned append command buffer can remain submit-able after the
     /// method returns. Queue submission establishes ordering; this method does
-    /// not wait for GPU completion.
+    /// not wait for GPU completion. On native, a submission rejected by wgpu
+    /// leaves the logical page table unchanged. WebGPU does not expose a
+    /// submission index, so its successful calls may return `None`.
     ///
     /// If an externally managed append has already tainted this cache, this
     /// method fails closed rather than clearing that state based on a different
@@ -622,7 +627,7 @@ impl WgpuPagedKvCache {
         k_source: &wgpu::Buffer,
         v_source: &wgpu::Buffer,
         append_len: usize,
-    ) -> Result<(usize, wgpu::SubmissionIndex), WgpuPagedKvCacheError> {
+    ) -> Result<(usize, Option<wgpu::SubmissionIndex>), WgpuPagedKvCacheError> {
         if self.unsubmitted_recorded_writes {
             return Err(WgpuPagedKvCacheError::UnsubmittedRecordedWrites);
         }
@@ -630,18 +635,13 @@ impl WgpuPagedKvCache {
         let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
             label: Some("flat-m16-paged-kv-managed-append"),
         });
-        let new_len = match self.record_append(&mut encoder, k_source, v_source, append_len) {
-            Ok(new_len) => new_len,
-            Err(error) => {
-                // The encoder is owned by this method and is dropped without
-                // submission on error, so no stale write can escape.
-                self.unsubmitted_recorded_writes = false;
-                return Err(error);
-            }
-        };
-
-        let submission = queue.submit(Some(encoder.finish()));
+        let staged = self.stage_append(&mut encoder, k_source, v_source, append_len);
+        // No externally owned command buffer can escape this method.
         self.unsubmitted_recorded_writes = false;
+        let staged = staged?;
+        let submission = managed_submission(queue.submit(Some(encoder.finish())))?;
+        let new_len = staged.len();
+        self.table = staged;
         Ok((new_len, submission))
     }
 
@@ -665,6 +665,19 @@ impl WgpuPagedKvCache {
         v_source: &wgpu::Buffer,
         append_len: usize,
     ) -> Result<usize, WgpuPagedKvCacheError> {
+        let staged = self.stage_append(encoder, k_source, v_source, append_len)?;
+        let new_len = staged.len();
+        self.table = staged;
+        Ok(new_len)
+    }
+
+    fn stage_append(
+        &mut self,
+        encoder: &mut wgpu::CommandEncoder,
+        k_source: &wgpu::Buffer,
+        v_source: &wgpu::Buffer,
+        append_len: usize,
+    ) -> Result<PagedKvTable, WgpuPagedKvCacheError> {
         if append_len == 0 {
             return Err(WgpuPagedKvCacheError::ZeroDimension);
         }
@@ -735,9 +748,28 @@ impl WgpuPagedKvCache {
                 .ok_or(WgpuPagedKvCacheError::ShapeOverflow)?;
         }
 
-        self.table = staged_table;
-        Ok(new_len)
+        Ok(staged_table)
     }
+}
+
+fn managed_submission(
+    submission: Option<wgpu::SubmissionIndex>,
+) -> Result<Option<wgpu::SubmissionIndex>, WgpuPagedKvCacheError> {
+    // The browser WebGPU backend always returns None, even on success.
+    #[cfg(not(target_arch = "wasm32"))]
+    if submission.is_none() {
+        return Err(WgpuPagedKvCacheError::SubmissionFailed);
+    }
+    Ok(submission)
+}
+
+#[cfg(all(test, not(target_arch = "wasm32")))]
+#[test]
+fn rejected_native_submission_is_not_reported_as_success() {
+    assert!(matches!(
+        managed_submission(None),
+        Err(WgpuPagedKvCacheError::SubmissionFailed)
+    ));
 }
 
 fn validate_source(

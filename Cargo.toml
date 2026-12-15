@@ -20,9 +20,9 @@ std = []
 wgpu = ["std", "dep:wgpu", "dep:pollster"]
 
 [dependencies]
-wgpu = { version = "30.0", optional = true }
+wgpu = { version = "31.0", optional = true }
 pollster = { version = "1.0", optional = true }
-# wgpu-hal 30 accepts ordered-float 5.x, but 5.5 raised its MSRV to Rust 1.90.
+# wgpu-hal accepts ordered-float 5.x, but 5.5 raised its MSRV to Rust 1.90.
 # Keep FLAT-ATTENTION's declared Rust 1.89 contract while the upstream range remains broad.
 ordered-float = "=5.4.0"
 flat-da-luc-contract = { path = "crates/flat-da-luc-contract" }
