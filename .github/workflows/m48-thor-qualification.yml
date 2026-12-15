@@ -191,7 +191,11 @@ jobs:
               contaminated=1
               break
             fi
-            active="$(compute_processes || true)"
+            if ! active="$(compute_processes)"; then
+              echo "::error::GPU process telemetry was unavailable during M48 timing"
+              contaminated=1
+              break
+            fi
             if [[ -n "${active//[[:space:]]/}" ]]; then
               while IFS=',' read -r raw_pid process_name; do
                 pid="$(printf '%s' "$raw_pid" | tr -d '[:space:]')"

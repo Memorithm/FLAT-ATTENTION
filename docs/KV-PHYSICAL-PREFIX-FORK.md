@@ -37,7 +37,7 @@ The new instance begins at generation zero and branch epoch zero with a fresh ch
 
 The source must use the managed append path. A cache tainted by externally recorded appends is rejected, including after the caller independently submits the encoder: the cache does not guess that all external writes have been consumed.
 
-The supplied device, queue and buffers must belong to one WGPU device. Source writes must already have been submitted to that queue. The fork owns its encoder through submission, so no delayed fork command buffer can escape into the caller. Subsequent managed appends or decode work on the same queue are ordered after the fork without a host wait. The returned submission index does not imply device completion.
+The supplied device, queue and buffers must belong to one WGPU device. Source writes must already have been submitted to that queue. The fork owns its encoder through submission, so no delayed fork command buffer can escape into the caller. Subsequent managed appends or decode work on the same queue are ordered after the fork without a host wait. A returned submission index does not imply device completion. WGPU 31 reports a rejected native submission as an error; no child or managed append metadata is published in that case. The WebGPU backend does not expose a per-submission index, so a call can return `None` on that backend.
 
 Direct writes using raw buffer handles are outside this managed lifecycle contract. The caller must order them explicitly and avoid concurrent writes. WGPU validation, out-of-memory and device-loss errors retain the existing WGPU error model; this API is not a recovery or memory-attestation mechanism.
 

@@ -79,12 +79,23 @@ fn double_buffer_q4_shader_parses_and_validates() {
 }
 
 #[test]
-fn f16_q4_shader_parses_and_validates() {
-    validate_shader_with_capabilities(
-        "Q4 f16",
-        FLAT_FWD_F16_WGSL,
-        Capabilities::SHADER_FLOAT16_IN_FLOAT32,
+fn packed_f16_q4_shader_validates_without_native_float16() {
+    // Naga 31 treats the binary16 packing builtins as core WGSL. This
+    // kernel stores packed pairs in u32 and computes in f32.
+    validate_shader("Q4 packed f16", FLAT_FWD_F16_WGSL);
+}
+
+#[test]
+fn native_float16_still_requires_explicit_capability() {
+    let source = "enable f16; @compute @workgroup_size(1) fn main() { let x: f16 = 1.0h; }";
+    let module = naga::front::wgsl::parse_str(source).expect("native f16 syntax");
+    assert!(
+        Validator::new(ValidationFlags::all(), Capabilities::empty())
+            .validate(&module)
+            .is_err(),
+        "native f16 must not inherit the core packing-only behavior"
     );
+    validate_shader_with_capabilities("native f16 control", source, Capabilities::SHADER_FLOAT16);
 }
 
 #[test]
