@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - "Cargo.toml"
+      - "Cargo.lock"
       - "src/**"
       - "shaders/**"
       - "tests/**"
@@ -38,6 +40,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
 
       - name: Prepare isolated Rust toolchain directories
         shell: bash
@@ -111,7 +114,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cargo build --release --features wgpu --example m53_asymmetric_vec4_bench
+          cargo build --locked --release --features wgpu --example m53_asymmetric_vec4_bench
           benchmark="$CARGO_TARGET_DIR/release/examples/m53_asymmetric_vec4_bench"
           test -x "$benchmark"
           echo "FLAT_M53_BENCHMARK=$benchmark" >> "$GITHUB_ENV"
@@ -167,7 +170,7 @@ jobs:
               } >> "$GITHUB_STEP_SUMMARY"
               echo "qualification_status=deferred_gpu_busy"
               echo "performance_claim=none"
-              exit 0
+              exit 1
             fi
             settled=$((settled + 5))
             if (( settled == 5 || settled % 60 == 0 )); then
@@ -191,7 +194,11 @@ jobs:
               contaminated=1
               break
             fi
-            active="$(compute_processes || true)"
+            if ! active="$(compute_processes)"; then
+              echo "::error::GPU process telemetry was unavailable during M53 timing"
+              contaminated=1
+              break
+            fi
             if [[ -n "${active//[[:space:]]/}" ]]; then
               while IFS=',' read -r raw_pid process_name; do
                 pid="$(printf '%s' "$raw_pid" | tr -d '[:space:]')"
@@ -226,6 +233,7 @@ jobs:
             printf '%s\n' "$post"
             exit 1
           fi
+          echo 'qualification_status=measured'
 
       - name: Cleanup isolated directories
         if: always()
